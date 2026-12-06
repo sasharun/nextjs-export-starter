@@ -27,5 +27,14 @@ jobs:
       - name: Lint
         run: pnpm run lint
 
+      - name: Typecheck
+        run: pnpm run typecheck
+
       - name: Build
         run: pnpm run build
+
+      - name: SEO / GEO smoke test (canonical, hreflang, JSON-LD, sitemap, robots, llms.txt)
+        run: pnpm run check:seo
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high

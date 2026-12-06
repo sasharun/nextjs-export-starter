@@ -29,6 +29,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check:seo": "node scripts/check-seo.mjs",
     "content:pull": "node scripts/pull-from-sanity.mjs"
   },
   "dependencies": {
