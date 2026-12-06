@@ -39,7 +39,7 @@ export function GET() {
     "## Product Categories",
     "",
     ...content.categories.map(
-      (cat) => `- ${cat.name_en} (${cat.name_zh}): ${base}/en/products?cat=${cat.id}`
+      (cat) => `- ${cat.name_en} (${cat.name_zh}): ${base}/en/products#cat-${cat.id}`
     ),
     "",
     "## Featured Products",
