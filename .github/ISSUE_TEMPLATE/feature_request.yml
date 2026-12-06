@@ -1,0 +1,22 @@
+name: ✨ 功能建议 / Feature request
+description: 新板块、新语言、SEO / GEO 改进等（请先读 PRODUCT.md 的轻量原则）
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题 / Problem
+      description: 这个改动帮工厂 / 外贸站解决什么实际问题？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案 / Proposal
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 范围 / Scope
+      options:
+        - label: 不引入重型依赖、购物车支付或多租户后台（符合 PRODUCT.md）
+          required: true

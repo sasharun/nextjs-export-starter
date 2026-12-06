@@ -1,0 +1,30 @@
+name: 🐛 Bug 报告 / Bug report
+description: 构建失败、页面报错、询盘发送失败、SEO 输出不对等
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么 / What happened
+      description: 期望结果 vs 实际结果；如有报错请贴完整日志
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: "1. pnpm install\n2. pnpm build\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境 / Environment
+      placeholder: "Node 22 · pnpm 10 · 部署在 Vercel / 自托管"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认 / Checks
+      options:
+        - label: 我已确认没有在 issue 里贴出真实 API Key、客户邮箱等敏感信息
+          required: true
