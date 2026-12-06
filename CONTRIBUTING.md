@@ -9,10 +9,10 @@
 ```bash
 pnpm install
 pnpm dev
-pnpm lint && pnpm build
+pnpm lint && pnpm typecheck && pnpm build && pnpm check:seo
 ```
 
-提交 PR 前请务必确认 `pnpm lint` 与 `pnpm build` 均零错误通过。
+提交 PR 前请务必确认以上命令均零错误通过（CI 会跑同样的检查，外加 `pnpm audit --prod --audit-level=high`）。
 
 ## 贡献原则
 

@@ -12,5 +12,7 @@
 ## 本地验证
 
 - [ ] 已运行 `pnpm lint` 通过
+- [ ] 已运行 `pnpm typecheck` 通过
 - [ ] 已运行 `pnpm build` 通过
+- [ ] 已运行 `pnpm check:seo` 通过（SEO / hreflang / JSON-LD / sitemap）
 - [ ] 已确认未包含敏感环境变量或无关临时文件
