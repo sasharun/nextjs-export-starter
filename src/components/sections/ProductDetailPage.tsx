@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/lib/site-data";
 
 export const productDetailSchema = z.object({
   id: z.string(),
@@ -41,7 +42,8 @@ export function ProductDetailPage({
     name,
     ...(model ? { mpn: model } : {}),
     ...(brandName ? { brand: { "@type": "Brand", name: brandName } } : {}),
-    image: images,
+    // Google 建议结构化数据里的图片用绝对 URL
+    image: images.map((src) => new URL(src, site.base_url).toString()),
     additionalProperty: specs.map(([k, v]) => ({
       "@type": "PropertyValue",
       name: k,

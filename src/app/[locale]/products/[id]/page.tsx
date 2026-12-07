@@ -36,7 +36,8 @@ export async function generateMetadata({
   const l = locale as Locale;
   const p = content.products.find((x) => x.id === id);
   if (!p) return {};
-  const specLine = p.specs
+  const specs = l === "zh" && p.specs_zh ? p.specs_zh : p.specs;
+  const specLine = specs
     .slice(0, 3)
     .map(([k, v]) => `${k}: ${v}`)
     .join(" · ");

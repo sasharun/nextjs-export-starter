@@ -39,13 +39,15 @@
 | **SEO + GEO** | Metadata、JSON-LD、`sitemap.xml`、`robots.txt`、Open Graph、**自动生成的 `/llms.txt`** |
 | **询盘后端** | `/api/inquiries`：Resend 发信 / Webhook（Make / n8n / 企微）/ 本地日志；honeypot 防垃圾 |
 | **可选 CMS** | Sanity 拉取内容脚本（见 [docs/SANITY.md](./docs/SANITY.md)） |
-| **质量保障** | 内置 `pnpm lint`、`pnpm build`、Lighthouse CI 配置与 GitHub Actions CI |
+| **质量保障** | `pnpm lint` / `pnpm typecheck` / `pnpm build` / `pnpm check:seo`（构建产物 SEO 冒烟测试），Lighthouse CI 配置与 GitHub Actions CI |
 
 **刻意不做**：购物车支付、重型自助 CMS、多租户后台。B2B 询盘站就该轻、快、好维护。
 
 ---
 
 ## 快速开始
+
+环境要求：Node.js ≥ 20（CI 用 22）、pnpm 10。
 
 ```bash
 git clone https://github.com/sasharun/nextjs-export-starter.git
@@ -59,8 +61,12 @@ pnpm dev
 生产构建与检查：
 
 ```bash
-pnpm lint && pnpm build && pnpm start
+pnpm lint && pnpm typecheck && pnpm build && pnpm check:seo && pnpm start
 ```
+
+`pnpm check:seo` 会扫描 `.next` 构建产物，检查每个页面的 canonical、en/zh/x-default hreflang、JSON-LD 能否解析（Product 图片须为绝对 URL），以及 `sitemap.xml` 是否列全两种语言、`robots.txt` / `llms.txt` 是否生成。
+
+> 上线前务必把 `site/site.json` 里的 `base_url` 改成你的正式域名：canonical、hreflang、sitemap、JSON-LD 与 `/llms.txt` 都依赖它。
 
 部署：点顶部 **Deploy with Vercel** 按钮，或 Push 到你自己的 GitHub 仓库后接入 [Vercel](https://vercel.com) 一键上线。
 

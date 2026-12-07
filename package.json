@@ -29,14 +29,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check:seo": "node scripts/check-seo.mjs",
     "content:pull": "node scripts/pull-from-sanity.mjs"
   },
   "dependencies": {
-    "next": "16.2.10",
-    "next-intl": "^4.13.1",
+    "next": "16.5.0",
+    "next-intl": "^4.16.3",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@lhci/cli": "^0.15.1",
@@ -45,11 +47,18 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.10",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
   "engines": {
     "node": ">=20"
+  },
+  "pnpm": {
+    "overrides": {
+      "browserslist": "^4.28.7",
+      "source-map-js": "^1.2.2",
+      "baseline-browser-mapping": "^2.11.0"
+    }
   }
 }
