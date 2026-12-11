@@ -13,7 +13,17 @@
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsasharun%2Fnextjs-export-starter)
 
-**不会写代码？** 先看 **[小白上线指南 docs/GO-LIVE.md](./docs/GO-LIVE.md)**：Fork → Vercel 一键部署 → 配邮箱 → 改内容。
+**不会写代码？** 先看 **[小白上线指南 docs/GO-LIVE.md](./docs/GO-LIVE.md)**：Fork → Vercel 一键部署 → 配邮箱 → 改内容（约 30–60 分钟）。
+
+### ⚡ 30 秒判断：这个模板适不适合你
+
+| 你的情况 | 用这个模板？ |
+|---|---|
+| 工厂 / 外贸公司，B2B 收询盘，产品几十到几百个 SKU | ✅ 正合适 |
+| 需要英中双语、Google 收录、手机打开快 | ✅ 内置 |
+| 要在线下单、购物车、支付 | ❌ 选 Shopify / WooCommerce（见 [独立站资源大全](https://github.com/sasharun/awesome-waimao-dulizhan)） |
+| 不想碰 JSON，要网页后台改内容 | ⚠️ 可接 Sanity（[docs/SANITY.md](./docs/SANITY.md)），或直接用 WordPress |
+| 只能部署在国内服务器 | ⚠️ 需要 Node.js 运行环境（询盘接口是服务端路由，不能纯静态导出） |
 
 ---
 
@@ -36,8 +46,8 @@
 | **完整页面** | Home / Products / About / Quality / FAQ / Contact + 独立产品详情页 |
 | **Section 组件** | Hero、Stats、产品栅格、类目筛选、认证墙、工厂图集、FAQ、询盘表单等 15+ |
 | **数据驱动** | 只需编辑 `site/content-pack.json` + `site.json` + `theme.json` + `blueprint.json` |
-| **SEO + GEO** | Metadata、JSON-LD、`sitemap.xml`、`robots.txt`、Open Graph、**自动生成的 `/llms.txt`** |
-| **询盘后端** | `/api/inquiries`：Resend 发信 / Webhook（Make / n8n / 企微）/ 本地日志；honeypot 防垃圾 |
+| **SEO + GEO** | Metadata、JSON-LD、`sitemap.xml`、`robots.txt`、Open Graph、**自动生成的 `/llms.txt`**（注意：Google 官方说明 Google 搜索不读 llms.txt，它只服务部分其他 AI 工具；排名靠的是前面那些 [来源](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)） |
+| **询盘后端** | `/api/inquiries`：Resend 发信 / Webhook（Make / n8n / 企微）/ 本地日志；honeypot 防垃圾；**所有通道都失败时询盘内容会写进服务端日志**（Vercel → Logs 可找回，不丢单） |
 | **可选 CMS** | Sanity 拉取内容脚本（见 [docs/SANITY.md](./docs/SANITY.md)） |
 | **质量保障** | `pnpm lint` / `pnpm typecheck` / `pnpm build` / `pnpm check:seo`（构建产物 SEO 冒烟测试），Lighthouse CI 配置与 GitHub Actions CI |
 
@@ -76,7 +86,7 @@ pnpm lint && pnpm typecheck && pnpm build && pnpm check:seo && pnpm start
 
 默认：未配置环境变量时，提交仅打印到服务端日志（方便本地调试）。
 
-**推荐方案（Resend，免费额度够起步）：**
+**推荐方案（Resend，免费版每月 3,000 封、每天 100 封，询盘站完全够用，[价格页](https://resend.com/pricing)）：**
 
 1. 注册 [resend.com](https://resend.com)，创建 API Key
 2. 在 Vercel → Project Settings → Environment Variables 填写：
@@ -89,7 +99,9 @@ INQUIRY_FROM_EMAIL=Inquiry Form <onboarding@resend.dev>
 
 3. Redeploy，在 Contact 页提交一封测试询盘
 
-> 注意：测试发件人 `onboarding@resend.dev` **只能发到你的 Resend 注册邮箱**。正式对外请绑定并验证自己的企业域名，详见 **[docs/GO-LIVE.md](./docs/GO-LIVE.md)**。
+> 注意：测试发件人 `onboarding@resend.dev` **只能发到你的 Resend 注册邮箱**，发给别人会返回 403（[Resend 官方说明](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)）。正式对外请绑定并验证自己的企业域名，详见 **[docs/GO-LIVE.md](./docs/GO-LIVE.md)**。
+>
+> 只填了 `RESEND_API_KEY` 没填 `INQUIRY_TO_EMAIL` 时，接口会返回 `missing_to_email` 并在日志里报错，方便排查。
 
 **备选方案：** 配置 `INQUIRY_WEBHOOK_URL` 转发 JSON 到 Make / 企微机器人中转 / n8n，可与 Resend 同时开启。完整环境变量见 [`.env.example`](./.env.example)。
 
@@ -123,6 +135,18 @@ INQUIRY_FROM_EMAIL=Inquiry Form <onboarding@resend.dev>
 
 ---
 
+## 常见问题
+
+**没有 pnpm 能用 npm 吗？** 一般可以（`npm install && npm run dev`），但锁文件和依赖覆盖是按 pnpm 写的，遇到依赖报错先换 pnpm 10（CI 用 pnpm 10 + Node 22）。
+
+**提交表单显示失败怎么办？** 先看 Vercel → Logs 里 `[inquiries]` 开头的报错：`resend_failed` 多半是发件域名没验证；`missing_to_email` 是没填收件邮箱。询盘内容本身也在日志里，不会丢。
+
+**要不要做 `/llms.txt`？** 模板已自动生成，留着无害；但别指望它提升 Google 排名，Google 搜索不读它。
+
+**能放到 Cloudflare Pages / 纯静态托管吗？** 页面可以静态生成，但 `/api/inquiries` 需要服务端运行环境；最省事是 Vercel，或任何能跑 `next start` 的 Node 主机。
+
+---
+
 ## 技术栈
 
 Next.js 16 · React 19 · TypeScript 5 · Tailwind CSS v4 · `next-intl` · `zod`  
@@ -130,11 +154,19 @@ Next.js 16 · React 19 · TypeScript 5 · Tailwind CSS v4 · `next-intl` · `zod
 
 ---
 
-## 定制开发
+## 🙋 需要人帮你做？
 
-我是 **Gavin**，[模酷科技 ModalCube](https://modalcube.com) 主理人，专注外贸独立站 / 工厂官网 / 询盘站 / 出海品牌站（Next.js）。如果你准备外包建站，建议先看一遍 [外包建站避坑指南](https://modalcube.com/jianzhan-guide)。
+模板免费、MIT，自己改完全没问题。不想自己折腾的话，模酷（本模板作者 Gavin 的公司）可以帮你做，价格公开（以[官网](https://modalcube.com/waimao-jianzhan?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter)为准）：
 
-> 📧 xqi@live.com　💬 微信 gav1nq　🌐 https://modalcube.com
+| 服务 | 价格 / 周期 |
+|---|---|
+| 标准外贸站（Next.js，英文，源码和账号归你） | 15,000 元含税，约 4 周上线 |
+| 老站技术整改 | 3,800 元 |
+| 谷歌 SEO（按月付，可随时停） | 2,000 元/月起 |
+
+> 先免费用：[外贸网站谷歌体检](https://modalcube.com/check?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter) · [《外包建站避坑指南》](https://modalcube.com/jianzhan-guide?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter)（不用留资料）
+>
+> 联系：[提交项目询单](https://modalcube.com/contact?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter)（48 小时内回复）· 📧 hello@modalcube.com · 💬 微信 gav1nq
 
 <p align="center">
   <img src="assets/qr-fuwuhao.png" width="160" alt="模酷科技微信">
@@ -147,6 +179,8 @@ Next.js 16 · React 19 · TypeScript 5 · Tailwind CSS v4 · `next-intl` · `zod
 - [外贸独立站资源大全](https://github.com/sasharun/awesome-waimao-dulizhan)
 - [外贸 Google SEO 与询盘获客资源大全](https://github.com/sasharun/awesome-waimao-seo)
 - [工厂官网资源大全](https://github.com/sasharun/awesome-gongchang-website)
+- [工厂获客资源大全](https://github.com/sasharun/awesome-gongchang-huoke)
+- [出海建站资源大全](https://github.com/sasharun/awesome-chuhai-jianzhan)
 - [询盘转化自查清单](https://github.com/sasharun/dulizhan-inquiry-checklist)
 
 ---

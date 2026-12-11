@@ -142,7 +142,14 @@ export async function POST(req: Request) {
     delivered = true;
   }
 
+  if (resendKey && !toEmail) {
+    console.error("[inquiries] RESEND_API_KEY is set but INQUIRY_TO_EMAIL is missing — email delivery skipped");
+    errors.push("missing_to_email");
+  }
+
   if (!delivered) {
+    // Keep the lead recoverable from server logs (e.g. Vercel → Logs) when every channel failed.
+    console.error("[inquiries] delivery failed, inquiry kept in log", JSON.stringify(payload));
     return NextResponse.json(
       { ok: false, error: errors[0] ?? "delivery_failed" },
       { status: 502 }
