@@ -166,7 +166,7 @@ Next.js 16 · React 19 · TypeScript 5 · Tailwind CSS v4 · `next-intl` · `zod
 
 > 先免费用：[外贸网站谷歌体检](https://modalcube.com/check?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter) · [《外包建站避坑指南》](https://modalcube.com/jianzhan-guide?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter)（不用留资料）
 >
-> 联系：[提交项目询单](https://modalcube.com/contact?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter)（48 小时内回复）· 📧 hello@modalcube.com · 💬 微信 gav1nq
+> 联系：[提交项目询单](https://modalcube.com/contact?utm_source=github&utm_medium=readme&utm_campaign=nextjs-export-starter)（48 小时内回复）· 📧 qigaoxin@modalcube.com · 💬 微信 gav1nq
 
 <p align="center">
   <img src="assets/qr-fuwuhao.png" width="160" alt="模酷科技微信">
